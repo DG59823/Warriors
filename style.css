@@ -1,0 +1,314 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: radial-gradient(circle at center, #0b1026, #000);
+  color: white;
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+/* ========================= */
+/* SOLAR SYSTEM */
+/* ========================= */
+
+.solar-system {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.sun {
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle, #ffdd55, #ff8800);
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 60px orange;
+}
+
+.orbit {
+  position: absolute;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.planet {
+  position: absolute;
+  border-radius: 50%;
+  top: 50%;
+  left: 100%;
+  transform: translate(-50%, -50%);
+}
+
+/* Mercury */
+.mercury-orbit {
+  width: 180px;
+  height: 180px;
+  animation: rotate 6s linear infinite;
+}
+
+.mercury {
+  width: 12px;
+  height: 12px;
+  background: gray;
+}
+
+/* Venus */
+.venus-orbit {
+  width: 250px;
+  height: 250px;
+  animation: rotate 10s linear infinite;
+}
+
+.venus {
+  width: 18px;
+  height: 18px;
+  background: #e0b36f;
+}
+
+/* Earth */
+.earth-orbit {
+  width: 340px;
+  height: 340px;
+  animation: rotate 14s linear infinite;
+}
+
+.earth {
+  width: 20px;
+  height: 20px;
+  background: #2f9bff;
+}
+
+/* Mars */
+.mars-orbit {
+  width: 430px;
+  height: 430px;
+  animation: rotate 18s linear infinite;
+}
+
+.mars {
+  width: 16px;
+  height: 16px;
+  background: #c1440e;
+}
+
+/* Jupiter */
+.jupiter-orbit {
+  width: 560px;
+  height: 560px;
+  animation: rotate 25s linear infinite;
+}
+
+.jupiter {
+  width: 40px;
+  height: 40px;
+  background: #d9a066;
+}
+
+/* Saturn */
+.saturn-orbit {
+  width: 700px;
+  height: 700px;
+  animation: rotate 32s linear infinite;
+}
+
+.saturn {
+  width: 35px;
+  height: 35px;
+  background: #e3c58b;
+  position: relative;
+}
+
+.ring {
+  width: 55px;
+  height: 55px;
+  border: 3px solid rgba(255,255,255,0.6);
+  border-radius: 50%;
+  position: absolute;
+  top: -10px;
+  left: -10px;
+}
+
+/* Uranus */
+.uranus-orbit {
+  width: 820px;
+  height: 820px;
+  animation: rotate 40s linear infinite;
+}
+
+.uranus {
+  width: 28px;
+  height: 28px;
+  background: #6ad6d6;
+}
+
+/* Neptune */
+.neptune-orbit {
+  width: 940px;
+  height: 940px;
+  animation: rotate 48s linear infinite;
+}
+
+.neptune {
+  width: 28px;
+  height: 28px;
+  background: #4363ff;
+}
+
+@keyframes rotate {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+/* ========================= */
+/* PLANET INFO SECTION */
+/* ========================= */
+
+.planet-section {
+  padding: 100px 40px;
+  background: linear-gradient(to bottom, #000, #050816);
+}
+
+.section-title {
+  text-align: center;
+  font-size: 48px;
+  margin-bottom: 60px;
+  color: #fff;
+}
+
+.planet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+.planet-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 25px;
+  border-radius: 20px;
+  transition: 0.4s;
+  backdrop-filter: blur(10px);
+}
+
+.planet-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 0 25px rgba(255,255,255,0.15);
+}
+
+.planet-card h2 {
+  margin-bottom: 15px;
+  font-size: 28px;
+}
+
+.planet-card p {
+  line-height: 1.6;
+}
+
+.planet-card ul {
+  margin-top: 15px;
+  margin-left: 20px;
+}
+
+.planet-card li {
+  margin-bottom: 10px;
+}
+
+.fact-btn {
+  margin-top: 20px;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 10px;
+  background: #1f6fff;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.fact-btn:hover {
+  background: #4287ff;
+}
+
+.fun-fact {
+  margin-top: 15px;
+  display: none;
+  color: #ffd966;
+  font-weight: bold;
+}
+
+/* Planet Card Colors */
+
+.mercury-card {
+  border-top: 4px solid gray;
+}
+
+.venus-card {
+  border-top: 4px solid #e0b36f;
+}
+
+.earth-card {
+  border-top: 4px solid #2f9bff;
+}
+
+.mars-card {
+  border-top: 4px solid #c1440e;
+}
+
+.jupiter-card {
+  border-top: 4px solid #d9a066;
+}
+
+.saturn-card {
+  border-top: 4px solid #e3c58b;
+}
+
+.uranus-card {
+  border-top: 4px solid #6ad6d6;
+}
+
+.neptune-card {
+  border-top: 4px solid #4363ff;
+}
+
+/* Responsive */
+
+@media(max-width: 900px) {
+
+  .solar-system {
+    transform: scale(0.7);
+  }
+
+  .section-title {
+    font-size: 36px;
+  }
+}
+
+@media(max-width: 600px) {
+
+  .solar-system {
+    transform: scale(0.5);
+  }
+
+  .planet-section {
+    padding: 60px 20px;
+  }
+
+  .section-title {
+    font-size: 28px;
+  }
+}
